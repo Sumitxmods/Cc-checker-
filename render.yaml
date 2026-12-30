@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: sumit-key-system
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 8
+    envVars:
+      - key: ADMIN_KEY
+        sync: false
+      - key: API_SECRET
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
