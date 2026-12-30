@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SUMIT X MODS Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090b1d;--glass:rgba(32,38,78,.55);--line:rgba(150,170,255,.18);--text:#eef1ff;--mute:#9ba4cc;--cyan:#38e1ff;--violet:#8b6cff;--pink:#ff5fb8;--ok:#43efa4;--bad:#ff6b81;--used:#64b5ff;
+--depth:0 2px 4px rgba(0,0,0,.3),0 10px 20px rgba(0,0,0,.3),0 30px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;color:var(--text);font:15px/1.5 Sora,system-ui,sans-serif;padding:24px 16px 80px;max-width:980px;margin:auto;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px at 0 0,rgba(139,108,255,.35),transparent),radial-gradient(550px at 100% 30%,rgba(56,225,255,.2),transparent),radial-gradient(500px at 30% 100%,rgba(255,95,184,.18),transparent)}
+h1{font-size:clamp(24px,6vw,36px);font-weight:800;margin-bottom:22px;background:linear-gradient(100deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.4))}
+h2{font-size:17px;font-weight:600;margin-bottom:14px}
+.card,.stats div,.key{border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 60%),var(--glass);box-shadow:var(--depth);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .25s ease,border-color .25s,box-shadow .25s}
+.card{border-radius:22px;padding:22px;margin-bottom:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card:hover,.stats div:hover,.key:hover{border-color:rgba(56,225,255,.5);box-shadow:var(--depth),0 0 28px rgba(56,225,255,.18)}
+.card h2{transform:translateZ(18px)}
+#login{max-width:420px;margin:12vh auto 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+label{font-size:13px;color:var(--mute);display:block}
+input,select{width:100%;padding:12px 14px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:#0c0f27;color:var(--text);font:inherit;box-shadow:inset 3px 3px 8px rgba(0,0,0,.6),inset -2px -2px 6px rgba(130,150,255,.1);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus{outline:0;border-color:var(--cyan);box-shadow:inset 3px 3px 8px rgba(0,0,0,.6),0 0 0 3px rgba(56,225,255,.2)}
+button{padding:9px 16px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(#343c78,#262c5c);color:var(--text);font:600 13px Sora,system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #141839,0 9px 16px rgba(0,0,0,.4);transition:transform .12s,box-shadow .12s,filter .2s}
+button:hover{filter:brightness(1.2);transform:translateY(-2px);box-shadow:0 7px 0 #141839,0 14px 22px rgba(0,0,0,.4)}
+button:active{transform:translateY(5px);box-shadow:0 0 0 #141839,0 3px 6px rgba(0,0,0,.4)}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+button.main{width:100%;margin-top:20px;padding:15px;font-size:15px;border:0;color:#080a1c;background:linear-gradient(100deg,var(--cyan),#a793ff,var(--pink));box-shadow:0 6px 0 #4b35a8,0 14px 30px rgba(139,108,255,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+button.main:active{box-shadow:0 1px 0 #4b35a8,0 4px 10px rgba(139,108,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.stats div{border-radius:18px;padding:16px;color:var(--mute);font-size:12px}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--text);transform:translateZ(24px);text-shadow:0 0 18px rgba(56,225,255,.55)}
+.stats div:nth-child(2) b{color:var(--ok)}.stats div:nth-child(3) b{color:var(--used)}.stats div:nth-child(4) b{color:var(--bad)}
+#list{display:grid;gap:14px;margin-top:20px}
+.key{border-radius:16px;padding:16px;overflow-wrap:anywhere}
+.key code{font:600 17px ui-monospace,monospace;color:var(--cyan);text-shadow:0 0 12px rgba(56,225,255,.6)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;padding-bottom:5px}
+.tag{float:right;font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;border:1px solid currentColor;box-shadow:0 0 12px -2px currentColor}
+.active{color:var(--ok)}.used{color:var(--used)}.expired{color:var(--bad)}
+small{color:var(--mute)}
+#api,#newKeys{display:block;padding:12px;margin-top:4px;border-radius:12px;background:#0c0f27;box-shadow:inset 3px 3px 8px rgba(0,0,0,.6);word-break:break-all}
+#msg{position:fixed;z-index:10;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;background:rgba(40,48,100,.92);border:1px solid var(--cyan);padding:12px 20px;border-radius:14px;display:none;box-shadow:var(--depth),0 0 24px rgba(56,225,255,.35);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translate(-50%,16px) scale(.92)}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>SUMIT X MODS Panel</h1>
+
+<div id="login" class="card">
+  <label>Admin key<input id="admin" type="password" autocomplete="off"></label>
+  <button class="main" id="loginBtn">Open dashboard</button>
+</div>
+
+<main id="dash" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="card">
+    <h2>Generate keys</h2>
+    <div class="grid">
+      <label>User name<input id="user" maxlength="40"></label>
+      <label>Devices per key<input id="devices" type="number" min="1" value="1"></label>
+      <label>Key quantity<input id="qty" type="number" min="1" max="100" value="1"></label>
+      <label>Expiry time<input id="time" type="number" min="1" value="1"></label>
+      <label>Unit<select id="unit"><option value="1">Hours</option><option value="24" selected>Days</option><option value="720">Months (30 days)</option></select></label>
+    </div>
+    <button class="main" id="genBtn">Generate key</button>
+    <div id="fresh" hidden>
+      <div class="row"><button id="copyNew">Copy new keys</button></div>
+      <small id="newKeys"></small>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Verify API</h2>
+    <small id="api" style="word-break:break-all"></small>
+    <div class="row"><button id="copyApi">Copy verify API</button></div>
+  </div>
+  <div class="card">
+    <h2>Keys</h2>
+    <input id="search" placeholder="Search key or user">
+    <div class="row"><button id="refresh">Refresh</button><button id="logout">Log out</button></div>
+    <div id="list"></div>
+  </div>
+</main>
+<div id="msg" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let admin = sessionStorage.getItem("ak") || "", keys = [], apiUrl = "", fresh = [];
+
+function toast(t){ $("msg").textContent = t; $("msg").style.display = "block"; setTimeout(() => $("msg").style.display = "none", 2500); }
+async function copy(t){ try{ await navigator.clipboard.writeText(t); toast("Copied"); }catch{ prompt("Copy karo:", t); } }
+
+async function call(url, method="GET", body){
+  const r = await fetch(url, {method, headers:{"X-Admin-Key":admin, "Content-Type":"application/json"}, body: body && JSON.stringify(body)});
+  const j = await r.json().catch(() => ({message:"Server error"}));
+  if(!r.ok) throw new Error(j.message);
+  return j;
+}
+const run = fn => async () => { try{ await fn(); }catch(e){ toast(e.message); } };
+
+async function load(){
+  const j = await call("/admin/keys");
+  keys = j.keys;
+  apiUrl = `${location.origin}/verifyyy-sumit/${encodeURIComponent(j.api_secret)}?key=KEY&device=DEVICE_ID`;
+  $("api").textContent = apiUrl.replace(encodeURIComponent(j.api_secret), "••••••");
+  sessionStorage.setItem("ak", admin);
+  $("login").hidden = true; $("dash").hidden = false;
+  render();
+}
+
+function el(tag, text, cls){ const e = document.createElement(tag); if(text) e.textContent = text; if(cls) e.className = cls; return e; }
+function button(text, fn){ const b = el("button", text); b.onclick = run(fn); return b; }
+
+function left(iso){
+  const m = Math.floor((new Date(iso) - Date.now()) / 60000);
+  return m <= 0 ? "Expired" : `${Math.floor(m/1440)}d ${Math.floor(m%1440/60)}h ${m%60}m left`;
+}
+
+function render(){
+  const count = s => keys.filter(k => k.status === s).length;
+  $("stats").replaceChildren(...[["Total",keys.length],["Active",count("active")],["Used",count("used")],["Expired",count("expired")]].map(([n,v]) => {
+    const d = el("div", n); d.prepend(el("b", String(v))); return d; }));
+  const q = $("search").value.toLowerCase();
+  const rows = keys.filter(k => (k.key + k.user).toLowerCase().includes(q)).map(k => {
+    const d = el("div", "", "key"), url = `/admin/keys/${k.key}`;
+    const edit = async body => { await call(url, "PATCH", body); await load(); };
+    const row = el("div", "", "row");
+    row.append(
+      button("Copy", () => copy(k.key)),
+      button("Copy API", () => copy(apiUrl.replace("=KEY", "=" + k.key))),
+      button("Edit", async () => {
+        const user = prompt("User name", k.user); if(user === null) return;
+        const devices = prompt("Device limit", k.max_devices); if(devices === null) return;
+        const hours = prompt("Naya time, abhi se ghanto mein (khali = same)", ""); if(hours === null) return;
+        await edit({user, devices, hours});
+      }),
+      button("Reset devices", () => edit({reset:true})),
+      button("Delete", async () => { if(confirm(`Delete ${k.key}?`)){ await call(url, "DELETE"); await load(); } })
+    );
+    d.append(el("span", k.status, "tag " + k.status), el("code", k.key), el("br"),
+      el("small", `${k.user || "No name"}, devices ${k.devices.length}/${k.max_devices}, ${left(k.expires_at)}`), row);
+    return d;
+  });
+  $("list").replaceChildren(...(rows.length ? rows : [el("small", "No keys yet. Upar se generate karo.")]));
+}
+
+$("loginBtn").onclick = run(async () => { admin = $("admin").value.trim(); await load(); });
+$("admin").onkeydown = e => { if(e.key === "Enter") $("loginBtn").click(); };
+$("genBtn").onclick = run(async () => {
+  $("genBtn").disabled = true;
+  try{
+    const j = await call("/ggenpro-sumit", "POST", {user:$("user").value, devices:$("devices").value,
+      quantity:$("qty").value, hours:$("time").value * $("unit").value});
+    fresh = j.keys; $("newKeys").textContent = fresh.join(", "); $("fresh").hidden = false;
+    await load();
+  } finally { $("genBtn").disabled = false; }
+});
+$("copyNew").onclick = () => copy(fresh.join("\n"));
+$("copyApi").onclick = () => copy(apiUrl);
+$("refresh").onclick = run(load);
+$("search").oninput = render;
+$("logout").onclick = () => { sessionStorage.clear(); location.reload(); };
+if(admin) run(load)();
+
+// Halka deterrent: asli security server par hai
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("keydown", e => {
+  const k = e.key.toUpperCase();
+  if(k === "F12" || (e.ctrlKey && e.shiftKey && "IJC".includes(k)) || (e.ctrlKey && k === "U")) e.preventDefault();
+});
+</script>
+
+<script>
+// Sirf visual effect: 3D tilt (mouse wale devices par)
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
+  let tilted = null;
+  const reset = () => { if(tilted){ tilted.style.removeProperty("--rx"); tilted.style.removeProperty("--ry"); tilted = null; } };
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest(".key,.stats div,.card");
+    if(c !== tilted) reset();
+    if(!c || e.target.closest("input,select,button")) return reset();
+    const r = c.getBoundingClientRect(), max = c.matches(".card") ? 2 : 7;
+    c.style.setProperty("--rx", `${(.5 - (e.clientY - r.top) / r.height) * max}deg`);
+    c.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - .5) * max}deg`);
+    tilted = c;
+  });
+  document.documentElement.addEventListener("pointerleave", reset);
+}
+</script>
+</body>
+</html>
